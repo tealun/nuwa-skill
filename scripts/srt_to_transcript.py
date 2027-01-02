@@ -14,27 +14,36 @@ import sys
 import re
 from pathlib import Path
 
+# Windows 的 GBK 控制台打不出 ✅ 和中文，统一成 UTF-8
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, OSError):
+        pass
+
+
+# 时间戳行。WebVTT 允许省略小时（00:01.000 --> 00:03.000）
+TIMESTAMP = re.compile(r'^(?:\d+:)?\d{2}:\d{2}[.,]\d{3}\s*-->')
+
 
 def clean_srt(content: str) -> str:
     """清洗SRT格式字幕"""
     lines = content.strip().split('\n')
     texts = []
 
-    for line in lines:
+    for i, line in enumerate(lines):
         line = line.strip()
-        # 跳过序号行（纯数字）
-        if re.match(r'^\d+$', line):
+        # 跳过序号行：下一行是时间戳的纯数字才是序号，否则是台词（年份、数量）
+        if re.match(r'^\d+$', line) and i + 1 < len(lines) and TIMESTAMP.match(lines[i + 1].strip()):
             continue
-        # 跳过时间戳行
-        if re.match(r'\d{2}:\d{2}:\d{2}', line):
+        # 跳过时间戳行（align: / position: 等设置只出现在这一行，随整行去掉）
+        if TIMESTAMP.match(line):
             continue
         # 跳过空行
         if not line:
             continue
         # 去除HTML标签
-        line = re.sub(r'<[^>]+>', '', line)
-        # 去除VTT的position标记
-        line = re.sub(r'align:.*$|position:.*$', '', line).strip()
+        line = re.sub(r'<[^>]+>', '', line).strip()
         if line:
             texts.append(line)
 
@@ -66,8 +75,8 @@ def clean_vtt(content: str) -> str:
     """清洗VTT格式字幕（先去掉VTT头部，然后按SRT逻辑处理）"""
     # 去掉WEBVTT头部
     content = re.sub(r'^WEBVTT.*?\n\n', '', content, flags=re.DOTALL)
-    # 去掉NOTE块
-    content = re.sub(r'NOTE.*?\n\n', '', content, flags=re.DOTALL)
+    # 去掉NOTE块（只认空行之后、独占一块的，台词里的 NOTE 不算）
+    content = re.sub(r'(?:\A|(?<=\n\n))NOTE(?=\s).*?(?:\n\n|\Z)', '', content, flags=re.DOTALL)
     return clean_srt(content)
 
 

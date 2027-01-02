@@ -5,12 +5,15 @@
 > *"La próxima persona que quieras destilar no tiene por qué ser un colega"*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill-blueviolet)](https://claude.ai/code)
-[![Skills](https://img.shields.io/badge/skills.sh-Compatible-green)](https://skills.sh)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-Standard-green)](https://agentskills.io)
+[![skills.sh](https://img.shields.io/badge/skills.sh-Compatible-blue)](https://skills.sh)
+[![Multi-Runtime](https://img.shields.io/badge/Runtime-Claude%20Code%20·%20Codex%20·%20Cursor%20·%20OpenClaw%20·%20Hermes%20·%20DeepSeek%20Harness-blueviolet)](#instalación)
 
 <br>
 
 **Nuwa destila la forma de pensar de cualquier persona. Haz que Musk, Naval, Munger y Feynman trabajen para ti.**
+
+<sub>Construido sobre el estándar abierto [Agent Skills](https://agentskills.io). Funciona en Claude Code, Codex, Cursor, OpenClaw, Hermes Agent, CodeBuddy, Workbuddy, Gemini CLI, OpenCode, DeepSeek Harness y 50+ runtimes compatibles con skills.</sub>
 
 <br>
 
@@ -66,11 +69,66 @@ Esto no es juego de roles. Naval usa su modelo mental "deseo como contrato". Mus
 
 ## Instalación
 
+Nuwa está construido sobre el estándar abierto [Agent Skills](https://agentskills.io). Funciona en cualquier runtime de agente IA compatible con skills.
+
+### Opción 1: Una línea (recomendado, multi-runtime)
+
+Abre tu agente compatible con skills — Claude Code, Codex, Cursor, OpenClaw, Hermes, CodeBuddy, Workbuddy, Gemini CLI, OpenCode y 50+ más — y dile:
+
+```
+Instala este skill: https://github.com/alchaincyf/nuwa-skill
+```
+
+O usa el instalador CLI universal ([vercel-labs/skills](https://github.com/vercel-labs/skills), soporta 55+ runtimes):
+
 ```bash
 npx skills add alchaincyf/nuwa-skill
 ```
 
-En Claude Code:
+> **Una sola fuente**: instala solo desde `alchaincyf/nuwa-skill` en GitHub. Las skills con el mismo nombre en otras cuentas no las publico yo y no las he revisado.
+
+Auto-detecta tu runtime y coloca el skill en el directorio correcto. Agrega `-a claude-code` / `-a codex` / `-a cursor` / `-a openclaw` para apuntar a uno específico.
+
+### Opción 2: Instalación manual
+
+<details>
+<summary>Directorios skills por runtime</summary>
+
+| Runtime | Ruta |
+|---|---|
+| Claude Code | `~/.claude/skills/nuwa-skill/` |
+| Codex CLI | `~/.codex/skills/nuwa-skill/` |
+| Cursor | `~/.cursor/skills/nuwa-skill/` |
+| OpenClaw | `~/.openclaw/workspace/skills/nuwa-skill/` |
+| DeepSeek Harness | `~/.dsh/skills/nuwa-skill/` |
+| Hermes Agent | `~/.hermes/skills/nuwa-skill/` |
+| Cualquier otro | clonar en el directorio `skills/` de ese runtime |
+
+```bash
+git clone --depth 1 https://github.com/alchaincyf/nuwa-skill <ruta-de-arriba>
+```
+
+</details>
+
+### Plugin para DeepSeek Harness
+
+Nuwa también es un plugin de [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (DSH). Añádelo a un perfil (aquí `web`) con un solo comando y reinicia DSH:
+
+```bash
+dsh plugin --profile web add github:alchaincyf/nuwa-skill
+```
+
+Para quitarlo: `dsh plugin --profile web remove huashu-nuwa`. Los skills de personas destilados dentro de DSH se guardan en `.dsh/skills/` del proyecto, y DSH los carga automáticamente.
+
+### Opción 3: Usar como referencia (sin runtime)
+
+Incluso sin un runtime con skills automáticos, puedes pegar cualquier `SKILL.md` en tu contexto — Nuwa es markdown plano + YAML frontmatter.
+
+---
+
+### Uso
+
+Una vez instalado, dile a tu agente:
 
 ```
 > Destila a Paul Graham
@@ -114,19 +172,71 @@ Cada skill indica explícitamente lo que no puede hacer:
 
 ---
 
+## Personajes destilados
+
+Nuwa ya ha destilado 14 personas + 1 tema. Cada uno es un skill independiente y listo para instalar, construido sobre el estándar Agent Skills, y funciona en Claude Code / Codex / Cursor / OpenClaw / Hermes y otros runtimes:
+
+### Skills de personas
+
+| Persona | Dominio | Repo independiente | Instalación en una línea (multi-runtime) |
+|------|------|---------|---------|
+| 🔥 **Paul Graham** | Startups / escritura / producto / filosofía de vida | [paul-graham-skill](https://github.com/alchaincyf/paul-graham-skill) | `npx skills add alchaincyf/paul-graham-skill` |
+| 🔥 **Zhang Yiming** | Producto / organización / globalización / talento | [zhang-yiming-skill](https://github.com/alchaincyf/zhang-yiming-skill) | `npx skills add alchaincyf/zhang-yiming-skill` |
+| 🔥 **Karpathy** | IA / ingeniería / educación / código abierto | [karpathy-skill](https://github.com/alchaincyf/karpathy-skill) | `npx skills add alchaincyf/karpathy-skill` |
+| 🔥 **Ilya Sutskever** | Seguridad de IA / scaling / gusto en investigación | [ilya-sutskever-skill](https://github.com/alchaincyf/ilya-sutskever-skill) | `npx skills add alchaincyf/ilya-sutskever-skill` |
+| 🔥 **MrBeast** | Creación de contenido / metodología de YouTube | [mrbeast-skill](https://github.com/alchaincyf/mrbeast-skill) | `npx skills add alchaincyf/mrbeast-skill` |
+| 🔥 **Trump** | Negociación / poder / comunicación / predicción de comportamiento | [trump-skill](https://github.com/alchaincyf/trump-skill) | `npx skills add alchaincyf/trump-skill` |
+| ⭐ **Steve Jobs** | Producto / diseño / estrategia | [steve-jobs-skill](https://github.com/alchaincyf/steve-jobs-skill) | `npx skills add alchaincyf/steve-jobs-skill` |
+| **Elon Musk** | Ingeniería / costos / primeros principios | [elon-musk-skill](https://github.com/alchaincyf/elon-musk-skill) | `npx skills add alchaincyf/elon-musk-skill` |
+| **Munger** | Inversión / pensamiento multidisciplinar / pensamiento inverso | [munger-skill](https://github.com/alchaincyf/munger-skill) | `npx skills add alchaincyf/munger-skill` |
+| **Feynman** | Aprendizaje / enseñanza / pensamiento científico | [feynman-skill](https://github.com/alchaincyf/feynman-skill) | `npx skills add alchaincyf/feynman-skill` |
+| **Naval** | Riqueza / apalancamiento / filosofía de vida | [naval-skill](https://github.com/alchaincyf/naval-skill) | `npx skills add alchaincyf/naval-skill` |
+| **Taleb** | Riesgo / antifragilidad / incertidumbre | [taleb-skill](https://github.com/alchaincyf/taleb-skill) | `npx skills add alchaincyf/taleb-skill` |
+| **Zhang Xuefeng** | Elecciones educativas / planificación de carrera / movilidad social | [zhangxuefeng-skill](https://github.com/alchaincyf/zhangxuefeng-skill) | `npx skills add alchaincyf/zhangxuefeng-skill` |
+| **Sun Yuchen** | Marketing / economía de la atención / control narrativo | [examples/ en este repo](examples/sun-yuchen-perspective/) | copia `examples/sun-yuchen-perspective/` en tu directorio de skills |
+
+### Skill temático
+
+| Tema | Dominio | Repo independiente | Instalación en una línea (multi-runtime) |
+|------|------|---------|---------|
+| **X Mentor** | Crecimiento full-stack en X/Twitter | [x-mentor-skill](https://github.com/alchaincyf/x-mentor-skill) | `npx skills add alchaincyf/x-mentor-skill` |
+
+Los skills de personas destilan cómo piensa una mente; el skill temático destila la metodología de un campo. Cada repo incluye datos completos de investigación y conversaciones de ejemplo.
+
+🧪 **Tarjeta de fidelidad**: 13 de los 15 skills oficiales pasaron pruebas ciegas independientes con doble agente y tienen puntuación total (consistencia de postura / reconocibilidad de estilo / honestidad en los límites / transparencia de fuentes / completitud estructural; metodología en [references/fidelity-scorecard.md](references/fidelity-scorecard.md)), **los 13 con grado A (≥85)**. Puntuaciones: MrBeast/Naval/Taleb/Karpathy/Paul Graham/Zhang Xuefeng 97 · Feynman/X Mentor 96 · Trump 95 · Ilya 94 · Zhang Yiming 93 · Sun Yuchen 91 · Musk 89. Jobs y Munger se volvieron a probar en su v2 con una comparación ciega a tres (sin skill / versión anterior / versión nueva), que no da un total sobre 100. Tarjeta completa en el `FIDELITY.md` de cada skill.
+
+¿Quieres a alguien que no está en la lista? Instala Nuwa y solo di «destila a XXX».
+
+---
+
+## Contribuir y comunidad
+
+El ecosistema de Nuwa crece con la comunidad, por dos caminos distintos:
+
+- **`SKILL.md` es el activo central y no acepta PRs externos**. ¿Encontraste un bug o mejora en la metodología? → abre un issue para discutir; las ideas adoptadas las implementa el mantenedor y se agradecen en el commit (precedente en el PR #59).
+- **Los skills de personas destilados por la comunidad pasan por el índice [COMMUNITY.md](COMMUNITY.md)**: mantenlos en tu propio repo (las estrellas son tuyas), pasa la [tarjeta de fidelidad](references/fidelity-scorecard.md) para alcanzar grado B o superior, y envía un PR de una línea para ser incluido.
+
+Reglas completas en [CONTRIBUTING.md](CONTRIBUTING.md). Para colecciones comunitarias existentes, orquestación multi-persona y aplicaciones temáticas, consulta [COMMUNITY.md](COMMUNITY.md).
+
+---
+
 ## Cómo funciona
 
-Ingresa un nombre y Nuwa hace cuatro cosas:
+Ingresa un nombre y Nuwa hace cinco cosas:
 
-**1. Seis corrientes de investigación paralela** — escritos, podcasts/entrevistas, redes sociales, perspectivas de críticos, registros de decisiones, línea de vida. 6 agentes ejecutándose simultáneamente, cada uno archivando.
+**1. Escribir primero una instantánea previa** — antes de investigar, se anota lo que el modelo ya sabe de la persona sin consultar nada. La investigación busca solo tres cosas: lo que contradice esa instantánea, lo que va más hondo y lo que le falta. Lo que el modelo ya sabría responder no ocupa espacio en el skill.
 
-**2. Extracción de triple verificación** — una afirmación debe pasar tres pruebas para ser registrada como modelo mental: aparece en 2+ dominios (no es una declaración de una sola vez), puede predecir posiciones sobre nuevas preguntas (tiene poder predictivo), no es algo que cualquier persona inteligente pensaría (tiene exclusividad). Las tres son necesarias.
+**2. Recopilar y sellar** — escritos, podcasts/entrevistas, redes sociales, perspectivas de críticos, registros de decisiones, línea de vida, cada uno archivado. Un conjunto de decisiones reales y respuestas completas de la persona se sella fuera del paso de extracción y se guarda como examen final.
 
-**3. Construir el skill** — 3-7 modelos mentales + 5-10 heurísticas de decisión + ADN de expresión + valores y antipatrones + límites honestos, escritos en SKILL.md.
+**3. Extraer** — 5–8 jugadas (qué hace en concreto ante un tipo de problema), 3–7 modelos mentales, heurísticas de decisión, fichas de casos con fuente, al menos 2 malentendidos comunes, voz, tensiones y límites. Los modelos mentales siguen pasando la triple verificación: aparece en 2+ dominios, predice posiciones sobre preguntas nuevas, no es algo que pensaría cualquier persona inteligente.
 
-**4. Validación de calidad** — prueba con 3 preguntas que la persona respondió públicamente; la dirección debe coincidir. Luego prueba con 1 pregunta que nunca discutió; el skill debería mostrar incertidumbre apropiada en lugar de falsa confianza.
+**4. Dar forma** — tres capas: un SKILL.md de 350 líneas como máximo, un libro de casos en `references/casebook.md` y un banco de citas en `references/voice.md`. Cada skill lleva siete reglas de ejecución, como «que no esté en el material no significa que nunca lo dijera» y «separar las citas reales de la extrapolación».
 
-Metodología completa en `references/extraction-framework.md`.
+**5. Validar** — pruebas a ciegas con agentes independientes: las mismas preguntas de tarea respondidas con y sin el skill, evaluadas por un juez que no sabe cuál es cuál, más las preguntas selladas y las de límite. Los resultados se escriben en FIDELITY.md, también cuando pierde.
+
+Dos formas de ejecutarlo: los modelos más capaces trabajan con libertad contra los criterios de cada paso; los modelos ligeros siguen paso a paso los manuales de `references/`. Los skills creados con v1.x se pueden actualizar («actualiza el skill de X»); si los archivos de investigación siguen ahí, no hace falta investigar de nuevo. En `examples/`, los skills de Munger y Steve Jobs ya están actualizados a v2; el resto sigue en formato v1.
+
+Los detalles del método están en `references/`: `research-playbook.md` (recopilación), `extraction-framework.md` (extracción), `validation-playbook.md` (validación).
 
 ---
 
@@ -137,6 +247,8 @@ nuwa-skill/
 ├── SKILL.md                    # Nuwa misma
 ├── references/
 │   ├── extraction-framework.md # Metodología de extracción (léelo para profundizar)
+│   ├── research-playbook.md / validation-playbook.md / diagnose-playbook.md
+│   ├── special-cases.md / fidelity-scorecard.md
 │   └── skill-template.md       # Plantilla para generar skills
 └── examples/
     ├── naval-perspective/       # Ejemplo completo de Naval + datos de investigación
